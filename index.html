@@ -51,6 +51,13 @@
     border-radius:0 0 var(--radius) var(--radius);overflow:hidden}
   .panel iframe{width:100%;height:1500px;border:0;display:block}
   .ver{text-align:center;font-size:12px;color:var(--muted);opacity:.8;margin-top:12px}
+  @media (max-width:600px){
+    .ptitle{font-size:16px;white-space:nowrap}
+    .lang span{padding:5px 9px;white-space:nowrap}
+    #themeSel{max-width:118px}
+    .tab{font-size:12px;padding:8px 2px 10px}
+    main{padding:12px 8px 36px}
+  }
 </style>
 </head>
 <body>
@@ -65,7 +72,7 @@
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="panel"><iframe id="frame" title="Tennis tool"></iframe></div>
-  <div class="ver">v2026.12.26-tennis6</div>
+  <div class="ver">v2026.12.26-tennis7</div>
 </main>
 <script>
 var TOOLS=[
