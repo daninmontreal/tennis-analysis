@@ -72,21 +72,21 @@
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="panel"><iframe id="frame" title="Tennis tool"></iframe></div>
-  <div class="ver">v2026.12.26-tennis7</div>
+  <div class="ver">v2026.12.26-tennis8</div>
 </main>
 <script>
 var TOOLS=[
- {id:'lookup', file:'lookup.html', zh:'👤 选手查询', en:'👤 Player lookup'},
- {id:'speed',  file:'speed.html',  zh:'🚀 网球测速', en:'🚀 Tennis speed'},
- {id:'swing',  file:'swing.html',  zh:'🎾 挥拍轨迹', en:'🎾 Swing trail'},
- {id:'tactics',file:'tactics.html',zh:'📋 战术板',   en:'📋 Tactics board'}
+ {id:'lookup', file:'lookup.html', zh:'👤 选手查询', en:'👤 Player lookup', zhS:'👤 查询', enS:'👤 Lookup'},
+ {id:'speed',  file:'speed.html',  zh:'🚀 网球测速', en:'🚀 Tennis speed', zhS:'🚀 测速', enS:'🚀 Speed'},
+ {id:'swing',  file:'swing.html',  zh:'🎾 挥拍轨迹', en:'🎾 Swing trail', zhS:'🎾 轨迹', enS:'🎾 Swing'},
+ {id:'tactics',file:'tactics.html',zh:'📋 战术板',   en:'📋 Tactics board', zhS:'📋 战术', enS:'📋 Tactics'}
 ];
 var LANG=localStorage.getItem('mtlToolsLang')==='zh'?'zh':'en';
 var cur=new URLSearchParams(location.search).get('tab')||'lookup';
 if(!TOOLS.some(function(t){return t.id===cur;}))cur='lookup';
 function renderTabs(){
  document.getElementById('tabs').innerHTML=TOOLS.map(function(t){
-   return '<div class="tab'+(t.id===cur?' on':'')+'" data-id="'+t.id+'">'+t[LANG]+'</div>';}).join('');
+   return '<div class="tab'+(t.id===cur?' on':'')+'" data-id="'+t.id+'">'+t[LANG+(window.innerWidth<600?'S':'')]+'</div>';}).join('');
  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(el){
    el.onclick=function(){show(el.getAttribute('data-id'));};});
  document.getElementById('langZh').className=LANG==='zh'?'on':'';
