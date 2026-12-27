@@ -5,25 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🎾 网球测速 / Tennis Speed</title>
 <style>
+
+  :root{--bg:#12100c;--text:#f3ead8;--accent:#c9a227;--accent2:#e5c766;--accent-ink:#1a1503;
+    --accent-rgb:201,162,39;--accent2-rgb:229,199,102;--card-bg:rgba(26,22,14,.85)}
+  body[data-theme="teal"]{--bg:#0b1026;--text:#e6f4ff;--accent:#2dd4bf;--accent2:#38bdf8;--accent-ink:#06202b;
+    --accent-rgb:45,212,191;--accent2-rgb:56,189,248;--card-bg:rgba(10,16,40,.78)}
+  body[data-theme="ivory"]{--bg:#f4f1ea;--text:#26221a;--accent:#7a5c2e;--accent2:#a8843c;--accent-ink:#fff8ec;
+    --accent-rgb:122,92,46;--accent2-rgb:168,132,60;--card-bg:rgba(255,253,248,.92)}
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(160deg, #0b1026 0%, #131a3a 55%, #0a2e35 100%);
+    background: radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.32),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(var(--accent2-rgb),.25),transparent 60%),var(--bg);
     background-attachment: fixed; color: #fff; min-height: 100dvh; font-size: 14px;
   }
   .glow { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(10px); }
-  .glow.a { top: -120px; right: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(45,212,191,.45), transparent 70%); }
-  .glow.b { bottom: -140px; left: -90px; width: 330px; height: 330px; background: radial-gradient(circle, rgba(56,189,248,.35), transparent 70%); }
+  .glow.a { top: -120px; right: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(var(--accent-rgb),.45), transparent 70%); }
+  .glow.b { bottom: -140px; left: -90px; width: 330px; height: 330px; background: radial-gradient(circle, rgba(var(--accent2-rgb),.35), transparent 70%); }
   .wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
   .topbar { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 16px; gap: 10px; }
   .back { color: rgba(255,255,255,.85); font-size: 15px; text-decoration: none; padding: 6px 4px; white-space: nowrap; }
   .ptitle { font-size: 17px; font-weight: 700; white-space: nowrap; }
   .lang { display: flex; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; overflow: hidden; font-size: 13px; }
   .lang span { padding: 6px 15px; cursor: pointer; color: rgba(255,255,255,.75); }
-  .lang span.on { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; font-weight: 700; }
+  .lang span.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); font-weight: 700; }
   .intro { text-align: center; color: rgba(255,255,255,.72); font-size: 12.5px; margin: 0 0 12px; line-height: 1.6; }
-  .card { background: rgba(10,16,40,.78); border: 1px solid rgba(45,212,191,.35); border-radius: 20px;
+  .card { background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb),.35); border-radius: 20px;
     padding: 16px; margin-bottom: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.35); }
   .vcard { padding: 0; overflow: hidden; }
   .vctl { padding: 0 14px 12px; }
@@ -51,42 +58,42 @@
     border: 0; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .importBtn small { display: block; margin-top: 7px; font-size: 12px; font-weight: 400; color: rgba(255,255,255,.6); line-height: 1.6; }
   .vbadge { position: absolute; font-size: 12px; color: #fff; background: rgba(0,0,0,.62); border-radius: 6px; padding: 3px 8px; pointer-events: none; }
-  .vbadge.tl { left: 8px; top: 8px; } .vbadge.tr { right: 8px; top: 8px; background: rgba(45,212,191,.85); color: #06202b; font-weight: 700; }
-  input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: #2dd4bf; }
+  .vbadge.tl { left: 8px; top: 8px; } .vbadge.tr { right: 8px; top: 8px; background: rgba(var(--accent-rgb),.85); color: var(--accent-ink); font-weight: 700; }
+  input[type=range] { width: 100%; margin: 12px 0 4px; accent-color: var(--accent); }
   .stepbar { display: flex; gap: 6px; margin: 8px 0 2px; }
-  .step { flex: 1; text-align: center; background: rgba(255,255,255,.1); color: #7dd3fc; border: 1px solid rgba(255,255,255,.14);
+  .step { flex: 1; text-align: center; background: rgba(255,255,255,.1); color: var(--accent2); border: 1px solid rgba(255,255,255,.14);
     border-radius: 10px; font-size: 13px; padding: 11px 0; cursor: pointer; font-family: inherit; }
-  .step.play { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; font-weight: 700; border: 0; }
+  .step.play { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); font-weight: 700; border: 0; }
   .step:disabled, .mark:disabled { opacity: .45; cursor: default; }
   .markbar { display: flex; gap: 8px; margin-top: 8px; }
   .mark { flex: 1; border-radius: 12px; padding: 11px; text-align: center; border: 2px dashed rgba(255,255,255,.35);
     color: rgba(255,255,255,.75); background: transparent; font-size: 14px; cursor: pointer; font-family: inherit; }
-  .mark.set { border: 2px solid #2dd4bf; color: #fff; background: rgba(45,212,191,.14); }
+  .mark.set { border: 2px solid var(--accent); color: #fff; background: rgba(var(--accent-rgb),.14); }
   .mark .s { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 2px; }
-  .linkbtn { background: none; border: 0; color: #7dd3fc; font-size: 12.5px; cursor: pointer; padding: 4px 0; font-family: inherit; }
+  .linkbtn { background: none; border: 0; color: var(--accent2); font-size: 12.5px; cursor: pointer; padding: 4px 0; font-family: inherit; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { background: rgba(255,255,255,.1); color: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.14);
     border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
-  .chip.on { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; font-weight: 700; border: 0; }
+  .chip.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); font-weight: 700; border: 0; }
   .rowline { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 10px; }
   .rowline .lab { font-size: 13.5px; color: rgba(255,255,255,.85); }
   .stepper { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
   .stepper .pm { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%;
-    background: rgba(255,255,255,.1); color: #7dd3fc; text-align: center; line-height: 28px; font-size: 17px; cursor: pointer; }
+    background: rgba(255,255,255,.1); color: var(--accent2); text-align: center; line-height: 28px; font-size: 17px; cursor: pointer; }
   .fpsNote { display: none; font-size: 12px; color: rgba(255,255,255,.65); margin-top: 9px; line-height: 1.55; }
   .result { text-align: center; padding: 20px 16px 16px; }
-  .speed { font-size: 52px; font-weight: 800; color: #5eead4; line-height: 1; }
+  .speed { font-size: 52px; font-weight: 800; color: var(--accent2); line-height: 1; }
   .speed small { font-size: 19px; font-weight: 600; }
   .speed.idle { color: rgba(255,255,255,.35); }
   .sub { color: rgba(255,255,255,.65); font-size: 12.5px; margin-top: 8px; line-height: 1.65; }
   .hint { color: #fca5a5; font-size: 12.5px; margin-top: 8px; line-height: 1.55; }
-  .saveBtn { margin-top: 13px; background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; border: 0;
+  .saveBtn { margin-top: 13px; background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); border: 0;
     border-radius: 12px; padding: 12px 24px; font-size: 14.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .saveBtn:disabled { opacity: .45; cursor: default; }
   .hist { font-size: 13px; }
   .hrow { display: flex; justify-content: space-between; align-items: center; padding: 8px 2px; border-top: 1px solid rgba(255,255,255,.1); gap: 8px; }
   .hrow:first-of-type { border-top: 0; }
-  .hs { font-weight: 700; white-space: nowrap; color: #5eead4; }
+  .hs { font-weight: 700; white-space: nowrap; color: var(--accent2); }
   .hdel { background: none; border: 0; color: #fca5a5; font-size: 14px; cursor: pointer; padding: 2px 6px; }
   .hmeta { color: rgba(255,255,255,.5); font-size: 11.5px; }
   .foot { text-align: center; color: rgba(255,255,255,.5); font-size: 11.5px; line-height: 1.7; margin-top: 6px; }
@@ -94,7 +101,7 @@
 </style>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
+<script>var q=new URLSearchParams(location.search);if(q.get('embed')==='1')document.body.classList.add('embed');document.body.setAttribute('data-theme',q.get('theme')||localStorage.getItem('chessTheme')||'gold');</script>
 <div class="glow a"></div><div class="glow b"></div>
 <div class="wrap">
   <div class="topbar">
