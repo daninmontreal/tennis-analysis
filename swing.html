@@ -5,31 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🎾 挥拍轨迹 / Swing Trail</title>
 <style>
+
+  :root{--bg:#12100c;--text:#f3ead8;--accent:#c9a227;--accent2:#e5c766;--accent-ink:#1a1503;
+    --accent-rgb:201,162,39;--accent2-rgb:229,199,102;--card-bg:rgba(26,22,14,.85)}
+  body[data-theme="teal"]{--bg:#0b1026;--text:#e6f4ff;--accent:#2dd4bf;--accent2:#38bdf8;--accent-ink:#06202b;
+    --accent-rgb:45,212,191;--accent2-rgb:56,189,248;--card-bg:rgba(10,16,40,.78)}
+  body[data-theme="ivory"]{--bg:#f4f1ea;--text:#26221a;--accent:#7a5c2e;--accent2:#a8843c;--accent-ink:#fff8ec;
+    --accent-rgb:122,92,46;--accent2-rgb:168,132,60;--card-bg:rgba(255,253,248,.92)}
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin:0; min-height:100dvh; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#e6f4ff;
-    background:radial-gradient(900px 600px at 85% -10%,rgba(45,212,191,.35),transparent 60%),
-    radial-gradient(800px 600px at -10% 110%,rgba(56,189,248,.30),transparent 60%),#0b1026; }
+    background: radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.32),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(var(--accent2-rgb),.25),transparent 60%),var(--bg); }
   main { max-width:640px; margin:0 auto; padding:16px 14px 44px; }
   .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-  .back { color:#7dd3fc; text-decoration:none; font-size:15px; }
+  .back { color:var(--accent2); text-decoration:none; font-size:15px; }
   .ptitle { font-size:19px; font-weight:700; color:#fff; }
   .lang { display:flex; border:1px solid rgba(255,255,255,.25); border-radius:999px; overflow:hidden; font-size:13px; }
   .lang span { padding:5px 12px; cursor:pointer; color:rgba(255,255,255,.75); }
-  .lang span.on { background:linear-gradient(90deg,#2dd4bf,#38bdf8); color:#06202b; font-weight:700; }
-  .card { background:rgba(10,16,40,.78); border:1px solid rgba(45,212,191,.35); border-radius:18px; padding:14px;
+  .lang span.on { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:var(--accent-ink); font-weight:700; }
+  .card { background:var(--card-bg); border:1px solid rgba(var(--accent-rgb),.35); border-radius:18px; padding:14px;
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); margin-bottom:12px; }
   .hint { font-size:14px; line-height:1.65; color:rgba(230,244,255,.85); }
   .stage { position:relative; width:100%; background:#000; border-radius:14px; overflow:hidden; display:none; }
   .stage video { width:100%; display:block; }
   .stage canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; }
   .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
-  button, .filebtn { background:rgba(45,212,191,.16); color:#e6f4ff; border:1px solid rgba(45,212,191,.5);
+  button, .filebtn { background:rgba(var(--accent-rgb),.16); color:#e6f4ff; border:1px solid rgba(var(--accent-rgb),.5);
     border-radius:999px; padding:8px 14px; font-size:14px; cursor:pointer; }
   button:active, .filebtn:active { transform:scale(.97); }
-  button.primary { background:linear-gradient(90deg,#2dd4bf,#38bdf8); color:#06202b; font-weight:700; border:none; }
+  button.primary { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:var(--accent-ink); font-weight:700; border:none; }
   button:disabled { opacity:.4; }
-  input[type=range] { flex:1; min-width:120px; accent-color:#2dd4bf; }
-  select { background:rgba(10,16,40,.9); color:#e6f4ff; border:1px solid rgba(45,212,191,.5); border-radius:999px; padding:7px 10px; font-size:14px; }
+  input[type=range] { flex:1; min-width:120px; accent-color:var(--accent); }
+  select { background:rgba(10,16,40,.9); color:#e6f4ff; border:1px solid rgba(var(--accent-rgb),.5); border-radius:999px; padding:7px 10px; font-size:14px; }
   .dot { width:26px; height:26px; border-radius:50%; border:2px solid rgba(255,255,255,.35); cursor:pointer; padding:0; }
   .dot.on { border-color:#fff; transform:scale(1.15); }
   .meta { font-size:13px; color:rgba(230,244,255,.7); }
@@ -38,7 +44,7 @@
 </style>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
+<script>var q=new URLSearchParams(location.search);if(q.get('embed')==='1')document.body.classList.add('embed');document.body.setAttribute('data-theme',q.get('theme')||localStorage.getItem('chessTheme')||'gold');</script>
 <main>
   <div class="topbar">
     <a class="back" href="./" id="back">‹ 返回</a>
@@ -112,7 +118,7 @@ var LANG = localStorage.getItem('mtlToolsLang') === 'en' ? 'en' : 'zh';
 var vid = document.getElementById('vid'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 var stage = document.getElementById('stage'), scrub = document.getElementById('scrub');
 var pts = []; // {t, x, y} normalized 0..1
-var COLORS = ['#ff8c28','#2dd4bf','#f472b6','#facc15','#ffffff'];
+var COLORS = ['#ff8c28','var(--accent)','#f472b6','#facc15','#ffffff'];
 var color = COLORS[0];
 
 function T(){ return I18N[LANG]; }
