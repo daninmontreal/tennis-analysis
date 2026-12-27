@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎾 Tennis Analysis</title>
+<style>
+  /* ===== Theme: same variables as chess-analysis ===== */
+  :root{
+    --bg:#0b1026; --text:#e6f4ff; --muted:rgba(230,244,255,.7);
+    --accent:#2dd4bf; --accent2:#38bdf8; --accent-ink:#06202b;
+    --accent-rgb:45,212,191; --accent2-rgb:56,189,248;
+    --card-bg:rgba(10,16,40,.78); --card-border:rgba(45,212,191,.35);
+    --input-bg:rgba(255,255,255,.08); --link:#7dd3fc; --radius:18px;
+  }
+  body[data-theme="gold"]{
+    --bg:#12100c; --text:#f3ead8; --muted:rgba(243,234,216,.65);
+    --accent:#c9a227; --accent2:#e5c766; --accent-ink:#1a1503;
+    --accent-rgb:201,162,39; --accent2-rgb:229,199,102;
+    --card-bg:rgba(26,22,14,.85); --card-border:rgba(201,162,39,.4);
+    --input-bg:rgba(255,248,230,.07); --link:#e5c766;
+  }
+  body[data-theme="ivory"]{
+    --bg:#f4f1ea; --text:#26221a; --muted:rgba(38,34,26,.65);
+    --accent:#7a5c2e; --accent2:#a8843c; --accent-ink:#fff8ec;
+    --accent-rgb:122,92,46; --accent2-rgb:168,132,60;
+    --card-bg:rgba(255,253,248,.92); --card-border:rgba(122,92,46,.35);
+    --input-bg:rgba(60,48,28,.06); --link:#7a5c2e;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; min-height:100dvh; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--text);
+    background:radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.35),transparent 60%),
+    radial-gradient(800px 600px at -10% 110%,rgba(var(--accent2-rgb),.30),transparent 60%),var(--bg); }
+  main { max-width:1080px; margin:0 auto; padding:16px 14px 44px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .ptitle { font-size:19px; font-weight:700; }
+  .lang { display:flex; border:1px solid rgba(255,255,255,.25); border-radius:999px; overflow:hidden; font-size:13px; }
+  .lang span { padding:5px 12px; cursor:pointer; color:var(--muted); }
+  .lang span.on { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:var(--accent-ink); font-weight:700; }
+  #themeSel{padding:5px 8px;font-size:13px;border-radius:999px;background:var(--input-bg);color:var(--text);
+    border:1px solid rgba(var(--accent-rgb),.5)}
+  select option { color:#0b1026; background:#fff; }
+  .tabs{display:flex;gap:4px;align-items:flex-end;padding:0 10px;overflow-x:auto}
+  .tab{flex:1;white-space:nowrap;text-align:center;padding:9px 10px 11px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:700;
+    border:1px solid rgba(var(--accent-rgb),.25);border-bottom:none;color:var(--muted);
+    background:rgba(0,0,0,.28);position:relative;top:1px}
+  .tab:hover{color:var(--text)}
+  .tab.on{background:var(--card-bg);color:var(--text);border-color:var(--card-border);
+    box-shadow:inset 0 2px 0 var(--accent);z-index:1}
+  .panel{background:var(--card-bg);border:1px solid var(--card-border);
+    border-radius:0 0 var(--radius) var(--radius);overflow:hidden}
+  .panel iframe{width:100%;height:1500px;border:0;display:block}
+  .ver{text-align:center;font-size:12px;color:var(--muted);opacity:.8;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <span></span>
+    <div class="ptitle" id="ptitle">🎾 Tennis Analysis</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select id="themeSel"><option value="teal">Teal</option><option value="gold">Midnight Gold</option><option value="ivory">Ivory</option></select>
+      <div class="lang"><span id="langZh">中文</span><span id="langEn">EN</span></div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="panel"><iframe id="frame" title="Tennis tool"></iframe></div>
+  <div class="ver">v2026.12.26-tennis1</div>
+</main>
+<script>
+var TOOLS=[
+ {id:'lookup', file:'lookup.html', zh:'👤 选手查询', en:'👤 Player lookup'},
+ {id:'speed',  file:'speed.html',  zh:'🚀 网球测速', en:'🚀 Tennis speed'},
+ {id:'swing',  file:'swing.html',  zh:'🎾 挥拍轨迹', en:'🎾 Swing trail'},
+ {id:'tactics',file:'tactics.html',zh:'📋 战术板',   en:'📋 Tactics board'}
+];
+var LANG=localStorage.getItem('mtlToolsLang')==='zh'?'zh':'en';
+var cur=new URLSearchParams(location.search).get('tab')||'lookup';
+if(!TOOLS.some(function(t){return t.id===cur;}))cur='lookup';
+function renderTabs(){
+ document.getElementById('tabs').innerHTML=TOOLS.map(function(t){
+   return '<div class="tab'+(t.id===cur?' on':'')+'" data-id="'+t.id+'">'+t[LANG]+'</div>';}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(el){
+   el.onclick=function(){show(el.getAttribute('data-id'));};});
+ document.getElementById('langZh').className=LANG==='zh'?'on':'';
+ document.getElementById('langEn').className=LANG==='en'?'on':'';
+ document.getElementById('ptitle').textContent=LANG==='zh'?'🎾 网球分析':'🎾 Tennis Analysis';
+}
+function show(id){
+ cur=id;renderTabs();
+ var t=TOOLS.filter(function(x){return x.id===id;})[0];
+ document.getElementById('frame').src=t.file+'?embed=1&theme='+
+   (localStorage.getItem('chessTheme')||'gold')+'&t='+Date.now();
+ history.replaceState(null,'','?tab='+id);
+}
+function setLang(l){LANG=l;localStorage.setItem('mtlToolsLang',l);renderTabs();}
+document.getElementById('langZh').onclick=function(){setLang('zh');};
+document.getElementById('langEn').onclick=function(){setLang('en');};
+var themeSel=document.getElementById('themeSel');
+themeSel.value=localStorage.getItem('chessTheme')||'gold';
+document.body.setAttribute('data-theme',themeSel.value);
+themeSel.onchange=function(){document.body.setAttribute('data-theme',themeSel.value);
+ localStorage.setItem('chessTheme',themeSel.value);show(cur);};
+show(cur);
+</script>
+</body>
+</html>
