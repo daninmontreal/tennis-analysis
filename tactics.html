@@ -14,8 +14,8 @@
     --accent-rgb:122,92,46;--accent2-rgb:168,132,60;--card-bg:rgba(255,253,248,.92)}
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; min-height: 100dvh; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: #e6f4ff; background: radial-gradient(900px 600px at 85% -10%, rgba(var(--accent-rgb),.35), transparent 60%),
-    radial-gradient(800px 600px at -10% 110%, rgba(var(--accent2-rgb),.30), transparent 60%), #0b1026; }
+    color: var(--text); background: radial-gradient(900px 600px at 85% -10%, rgba(var(--accent-rgb),.35), transparent 60%),
+    radial-gradient(800px 600px at -10% 110%, rgba(var(--accent2-rgb),.30), transparent 60%), var(--bg); }
   main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
   .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .back { color: var(--accent2); text-decoration: none; font-size: 15px; }
@@ -25,7 +25,7 @@
   .lang span.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); font-weight: 700; }
   .stage { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
   .bar { display: flex; flex-direction: column; gap: 8px; width: 92px; flex: none; }
-  .bar button { border: 1px solid rgba(var(--accent-rgb),.45); background: var(--card-bg); color: #e6f4ff;
+  .bar button { border: 1px solid rgba(var(--accent-rgb),.45); background: var(--card-bg); color: var(--text);
     border-radius: 12px; padding: 9px 4px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .bar button.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); }
   .bar .sep { height: 1px; background: rgba(255,255,255,.2); margin: 2px 4px; }
