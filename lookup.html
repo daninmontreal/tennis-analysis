@@ -5,17 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🎾 网球选手查询</title>
 <style>
+
+  :root{--bg:#12100c;--text:#f3ead8;--accent:#c9a227;--accent2:#e5c766;--accent-ink:#1a1503;
+    --accent-rgb:201,162,39;--accent2-rgb:229,199,102;--card-bg:rgba(26,22,14,.85)}
+  body[data-theme="teal"]{--bg:#0b1026;--text:#e6f4ff;--accent:#2dd4bf;--accent2:#38bdf8;--accent-ink:#06202b;
+    --accent-rgb:45,212,191;--accent2-rgb:56,189,248;--card-bg:rgba(10,16,40,.78)}
+  body[data-theme="ivory"]{--bg:#f4f1ea;--text:#26221a;--accent:#7a5c2e;--accent2:#a8843c;--accent-ink:#fff8ec;
+    --accent-rgb:122,92,46;--accent2-rgb:168,132,60;--card-bg:rgba(255,253,248,.92)}
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: linear-gradient(160deg, #0b1026 0%, #131a3a 55%, #0a2e35 100%);
+    background: radial-gradient(900px 600px at 85% -10%,rgba(var(--accent-rgb),.32),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(var(--accent2-rgb),.25),transparent 60%),var(--bg);
     background-attachment: fixed;
     color: #fff; min-height: 100dvh; font-size: 14px;
   }
   .glow { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(10px); }
-  .glow.a { top: -120px; right: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(45,212,191,.45), transparent 70%); animation: drift 14s ease-in-out infinite alternate; }
-  .glow.b { bottom: -140px; left: -90px; width: 330px; height: 330px; background: radial-gradient(circle, rgba(56,189,248,.35), transparent 70%); animation: drift 18s ease-in-out infinite alternate-reverse; }
+  .glow.a { top: -120px; right: -80px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(var(--accent-rgb),.45), transparent 70%); animation: drift 14s ease-in-out infinite alternate; }
+  .glow.b { bottom: -140px; left: -90px; width: 330px; height: 330px; background: radial-gradient(circle, rgba(var(--accent2-rgb),.35), transparent 70%); animation: drift 18s ease-in-out infinite alternate-reverse; }
   @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(-40px,50px) scale(1.15); } }
   .wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
   .topbar { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 20px; gap: 10px; }
@@ -23,9 +30,9 @@
   .ptitle { font-size: 17px; font-weight: 700; white-space: nowrap; }
   .lang { display: flex; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; overflow: hidden; font-size: 13px; backdrop-filter: blur(8px); }
   .lang span { padding: 6px 15px; cursor: pointer; color: rgba(255,255,255,.75); }
-  .lang span.on { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; font-weight: 700; }
+  .lang span.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); font-weight: 700; }
   .card {
-    background: rgba(10,16,40,.78); border: 1px solid rgba(45,212,191,.35);
+    background: var(--card-bg); border: 1px solid rgba(var(--accent-rgb),.35);
     border-radius: 20px; padding: 20px; margin-bottom: 16px;
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 8px 32px rgba(0,0,0,.35);
@@ -36,13 +43,13 @@
   .lbl { display: block; font-weight: 600; margin-bottom: 10px; font-size: 14.5px; line-height: 1.5; }
   .row { display: flex; gap: 8px; }
   .row input {
-    flex: 1; min-width: 0; background: rgba(10,16,40,.78); border: 1px solid rgba(255,255,255,.2);
+    flex: 1; min-width: 0; background: var(--card-bg); border: 1px solid rgba(255,255,255,.2);
     border-radius: 12px; padding: 12px 14px; font-size: 16px; color: #fff; outline: none;
   }
   .row input::placeholder { color: rgba(255,255,255,.45); font-size: 14px; }
   button {
     border: 0; border-radius: 12px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
-    background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; white-space: nowrap;
+    background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); white-space: nowrap;
   }
   button:disabled { opacity: .5; cursor: default; }
   .status { margin-top: 10px; color: rgba(255,255,255,.7); min-height: 18px; font-size: 13.5px; line-height: 1.55; }
@@ -54,9 +61,9 @@
     background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); border-radius: 999px;
     padding: 6px 13px; font-size: 13px; color: rgba(255,255,255,.88);
   }
-  .dchip b { color: #5eead4; font-size: 14px; }
-  .dchip.rank { border-color: rgba(56,189,248,.4); }
-  .dchip.rank b { color: #7dd3fc; }
+  .dchip b { color: var(--accent2); font-size: 14px; }
+  .dchip.rank { border-color: rgba(var(--accent2-rgb),.4); }
+  .dchip.rank b { color: var(--accent2); }
   .formrow { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.65); }
   .formrow .wl { display: inline-block; width: 19px; height: 19px; line-height: 19px; text-align: center;
     border-radius: 5px; color: #fff; font-size: 11.5px; font-weight: 700; margin-right: 3px; vertical-align: -4px; }
@@ -67,7 +74,7 @@
   .yearfilter { font-weight: 400; font-size: 13px; color: rgba(255,255,255,.65); white-space: nowrap; }
   .yearfilter input {
     width: 62px; padding: 7px 8px; font-size: 14px; color: #fff; outline: none;
-    background: rgba(10,16,40,.78); border: 1px solid rgba(255,255,255,.2); border-radius: 9px;
+    background: var(--card-bg); border: 1px solid rgba(255,255,255,.2); border-radius: 9px;
   }
   .yearfilter input::placeholder { color: rgba(255,255,255,.45); }
   .listsummary { color: rgba(255,255,255,.65); font-size: 13px; margin: 6px 0 4px; line-height: 1.55; }
@@ -79,7 +86,7 @@
   .badge { flex: 0 0 auto; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 5px;
     color: #fff; font-size: 12px; font-weight: 700; align-self: center; }
   .badge.W { background: #2e9e5b; } .badge.L { background: #cf4d4d; } .badge.N { background: rgba(255,255,255,.28); }
-  .match .opp { font-weight: 600; cursor: pointer; color: #5eead4; text-decoration: none; }
+  .match .opp { font-weight: 600; cursor: pointer; color: var(--accent2); text-decoration: none; }
   .match .score { font-variant-numeric: tabular-nums; }
   .match .meta { color: rgba(255,255,255,.5); font-size: 12.5px; }
   .freq { border-top: 1px solid rgba(255,255,255,.1); margin-top: 12px; padding-top: 12px; font-size: 13.5px; }
@@ -88,26 +95,26 @@
   .freq table { width: 100%; border-collapse: collapse; min-width: 320px; }
   .freq td { padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.08); }
   .freq td.n { text-align: right; color: rgba(255,255,255,.65); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .freq .opp { font-weight: 600; cursor: pointer; color: #5eead4; text-decoration: none; }
+  .freq .opp { font-weight: 600; cursor: pointer; color: var(--accent2); text-decoration: none; }
   .cand {
     display: block; width: 100%; text-align: left; margin-top: 8px; padding: 12px 14px;
-    background: rgba(10,16,40,.78); color: #fff; border: 1px solid rgba(45,212,191,.4);
+    background: var(--card-bg); color: #fff; border: 1px solid rgba(var(--accent-rgb),.4);
     border-radius: 14px; font-size: 14px; font-weight: 600; cursor: pointer; line-height: 1.5;
     white-space: normal;
   }
   .cand .csub { color: rgba(255,255,255,.55); font-size: 12.5px; font-weight: 400; }
   .next-item { border-top: 1px solid rgba(255,255,255,.1); padding: 10px 0 4px; }
   .next-item:first-of-type { border-top: none; }
-  .next-item.hl { background: rgba(45,212,191,.1); border: 1px solid rgba(45,212,191,.45); border-radius: 14px; padding: 12px 14px; margin: 6px 0; }
+  .next-item.hl { background: rgba(var(--accent-rgb),.1); border: 1px solid rgba(var(--accent-rgb),.45); border-radius: 14px; padding: 12px 14px; margin: 6px 0; }
   .next-vs { font-size: 16px; font-weight: 700; line-height: 1.5; }
-  .next-vs .opp { color: #5eead4; cursor: pointer; text-decoration: none; }
+  .next-vs .opp { color: var(--accent2); cursor: pointer; text-decoration: none; }
   .next-meta { color: rgba(255,255,255,.6); font-size: 13px; line-height: 1.6; }
   .next-note { color: rgba(255,255,255,.55); font-size: 13px; line-height: 1.6; }
   .h2h-score { font-size: 16px; font-weight: 700; margin: 10px 0 4px; line-height: 1.5; }
   .h2h-note { color: rgba(255,255,255,.55); font-size: 12.5px; margin: 4px 0; line-height: 1.55; }
   .more-row { text-align: center; margin-top: 12px; }
   .chip {
-    background: rgba(45,212,191,.16); color: #5eead4; border: 1px solid rgba(45,212,191,.45);
+    background: rgba(var(--accent-rgb),.16); color: var(--accent2); border: 1px solid rgba(var(--accent-rgb),.45);
     padding: 8px 16px; font-size: 13px; border-radius: 999px; font-weight: 600;
   }
   .tabbar { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -115,9 +122,9 @@
   .tabbar::-webkit-scrollbar { display: none; }
   .ptab { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; max-width: 220px;
     padding: 8px 8px 8px 14px; border-radius: 999px; cursor: pointer; user-select: none;
-    background: rgba(10,16,40,.78); border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.78);
+    background: var(--card-bg); border: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.78);
     font-size: 13.5px; font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .ptab.on { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; border-color: transparent; }
+  .ptab.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); border-color: transparent; }
   .ptab .tname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ptab .tclose { flex: 0 0 auto; width: 22px; height: 22px; padding: 0; border-radius: 50%;
     background: rgba(255,255,255,.16); color: inherit; font-size: 14px; line-height: 22px; font-weight: 700; }
@@ -128,7 +135,7 @@
 </style>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
+<script>var q=new URLSearchParams(location.search);if(q.get('embed')==='1')document.body.classList.add('embed');document.body.setAttribute('data-theme',q.get('theme')||localStorage.getItem('chessTheme')||'gold');</script>
 <div class="glow a"></div><div class="glow b"></div>
 <div class="wrap">
   <div class="topbar">
