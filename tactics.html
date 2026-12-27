@@ -5,22 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>网球战术板 / Tennis Tactics Board</title>
 <style>
+
+  :root{--bg:#12100c;--text:#f3ead8;--accent:#c9a227;--accent2:#e5c766;--accent-ink:#1a1503;
+    --accent-rgb:201,162,39;--accent2-rgb:229,199,102;--card-bg:rgba(26,22,14,.85)}
+  body[data-theme="teal"]{--bg:#0b1026;--text:#e6f4ff;--accent:#2dd4bf;--accent2:#38bdf8;--accent-ink:#06202b;
+    --accent-rgb:45,212,191;--accent2-rgb:56,189,248;--card-bg:rgba(10,16,40,.78)}
+  body[data-theme="ivory"]{--bg:#f4f1ea;--text:#26221a;--accent:#7a5c2e;--accent2:#a8843c;--accent-ink:#fff8ec;
+    --accent-rgb:122,92,46;--accent2-rgb:168,132,60;--card-bg:rgba(255,253,248,.92)}
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; min-height: 100dvh; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: #e6f4ff; background: radial-gradient(900px 600px at 85% -10%, rgba(45,212,191,.35), transparent 60%),
-    radial-gradient(800px 600px at -10% 110%, rgba(56,189,248,.30), transparent 60%), #0b1026; }
+    color: #e6f4ff; background: radial-gradient(900px 600px at 85% -10%, rgba(var(--accent-rgb),.35), transparent 60%),
+    radial-gradient(800px 600px at -10% 110%, rgba(var(--accent2-rgb),.30), transparent 60%), #0b1026; }
   main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
   .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .back { color: #7dd3fc; text-decoration: none; font-size: 15px; }
+  .back { color: var(--accent2); text-decoration: none; font-size: 15px; }
   .ptitle { font-size: 20px; font-weight: 700; color: #fff; }
   .lang { display: flex; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; font-size: 13px; }
   .lang span { padding: 5px 12px; cursor: pointer; color: rgba(255,255,255,.75); }
-  .lang span.on { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; font-weight: 700; }
+  .lang span.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); font-weight: 700; }
   .stage { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
   .bar { display: flex; flex-direction: column; gap: 8px; width: 92px; flex: none; }
-  .bar button { border: 1px solid rgba(45,212,191,.45); background: rgba(10,16,40,.78); color: #e6f4ff;
+  .bar button { border: 1px solid rgba(var(--accent-rgb),.45); background: var(--card-bg); color: #e6f4ff;
     border-radius: 12px; padding: 9px 4px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .bar button.on { background: linear-gradient(90deg,#2dd4bf,#38bdf8); color: #06202b; }
+  .bar button.on { background: linear-gradient(90deg,var(--accent),var(--accent2)); color: var(--accent-ink); }
   .bar .sep { height: 1px; background: rgba(255,255,255,.2); margin: 2px 4px; }
   #court { position: relative; flex: 1; max-width: 460px; aspect-ratio: 40/84; max-height: 78dvh;
     border-radius: 10px; overflow: hidden; touch-action: none; border: 3px solid rgba(255,255,255,.85); }
@@ -67,7 +74,7 @@
 </style>
 </head>
 <body>
-<script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');</script>
+<script>var q=new URLSearchParams(location.search);if(q.get('embed')==='1')document.body.classList.add('embed');document.body.setAttribute('data-theme',q.get('theme')||localStorage.getItem('chessTheme')||'gold');</script>
 <main>
   <div class="topbar">
     <a class="back" id="backLink" href="./"></a>
