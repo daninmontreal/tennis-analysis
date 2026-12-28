@@ -252,6 +252,7 @@ var STR = {
     nextEnteredDone: '已报名，该站暂无未打比赛',
     nextNotPlanned: '时间尚未排定',
     nextVs: 'vs {0}',
+    nextTbd: '对手待定',
     nextFail: '下一场扫描失败：{0}'
   },
   en: {
@@ -301,6 +302,7 @@ var STR = {
     nextEnteredDone: 'Entered — no unplayed match in this event',
     nextNotPlanned: 'Time not yet planned',
     nextVs: 'vs {0}',
+    nextTbd: 'Opponent TBD',
     nextFail: 'Next-match scan failed: {0}'
   }
 };
@@ -1070,7 +1072,10 @@ function isNextCandidate(tn, today) {
   const n = normName(tn.name);
   if (/annul/.test(n)) return false;
   if (!/(?:\b(?:9|10|12|14|16|18)\s*ans\b|\bu(?:9|10|12|14|16|18)\b)/.test(n)) return false;
-  if (!/tennis quebec/.test(normName(tn.org))) return false;
+  // 魁省赛事：主办方多为 Tennis Quebec，但球会自办站 org 是球会名（如
+  // Tennis de l'Île des Sœurs），靠法语赛事名识别；英文 U 组多为安省/BC 站，排除。
+  if (!/tennis quebec/.test(normName(tn.org))
+      && !/(?:\bans\b|etoiles|\betape\b|tournoi|champ\.? qc)/.test(n)) return false;
   if (tn.end && tn.end < today) return false;
   return true;
 }
@@ -1113,8 +1118,10 @@ function parseDrawUnplayed(html, ownerName, ownerMemberId) {
   const unplayed = []; let playedAny = false;
   doc.querySelectorAll('li.match-group__item').forEach((li) => {
     const m = parseMatch(li, ownerName, ownerMemberId);
-    if (m.ownerRow < 0 || !m.oppNames.length) return;
+    if (m.ownerRow < 0) return;
     if (m.played || m.result !== 'N') { playedAny = true; return; }
+    // 对手未定（另一场还没打完）也要显示下一场，标待定
+    m.oppTbd = !m.oppNames.length;
     const foot = Array.from(li.querySelectorAll('.match__footer-list-item .nav-link__value')).map((e) => txt(e)).join(' ');
     const dt = foot.match(/(\d{4}-\d{2}-\d{2})\s+(\d{1,2}:\d{2})/);
     m.plannedDate = dt ? dt[1] : '';
@@ -1151,7 +1158,8 @@ function renderNext(data) {
     if (it.match) {
       const m = it.match;
       const when = m.plannedDate ? (m.plannedDate + ' ' + m.plannedTime) : t('nextNotPlanned');
-      inner += '<div class="next-vs">' + oppLinkHTML(m.oppMemberId || '', m.oppNames.join(' / '), t('nextVs', m.oppNames.join(' / '))) + '</div>'
+      inner += '<div class="next-vs">' + (m.oppTbd ? esc(t('nextTbd'))
+        : oppLinkHTML(m.oppMemberId || '', m.oppNames.join(' / '), t('nextVs', m.oppNames.join(' / ')))) + '</div>'
         + '<div class="next-meta">' + esc([it.drawName, m.round, when, m.court].filter(Boolean).join(' · ')) + '</div>';
     } else {
       inner += '<div class="next-note">' + esc(t(it.status === 'done' ? 'nextEnteredDone' : 'nextEnteredNoDraw')) + '</div>';
